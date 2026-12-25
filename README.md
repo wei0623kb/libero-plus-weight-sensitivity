@@ -4,6 +4,8 @@
 
 纯标准库实现，三个脚本，一键复算。不重新训练模型，不跑机器人，只对已发表的汇总成功率做重算。
 
+**全文（预印本 v1，7 页 PDF）**：[paper/arxiv-v1.pdf](paper/arxiv-v1.pdf)　·　**状态**：已按 arXiv 格式定稿并公开为预印本；arXiv 平台提交尚未进行，编号待补。
+
 ---
 
 ## 一句话结论
@@ -91,7 +93,7 @@ N = 20、m = 0 时，第二名的 `OpenVLA-OFT_m` 拿到 51 269 种（22.27%）�
 
 ```
 python paper/build_pdf.py
-python paper/build_pdf.py --url https://github.com/<user>/libero-plus-weight-sensitivity
+python paper/build_pdf.py --url https://github.com/wei0623kb/libero-plus-weight-sensitivity
 ```
 
 相对研究稿 v0，arXiv 版做了三处实质修改：
@@ -192,6 +194,8 @@ Python ≥ 3.8，**无第三方依赖**（不需要 numpy / matplotlib）。各�
 ## English Summary
 
 Ranking a set of VLA configurations by their equal-weight mean over seven perturbation categories hides a second question: *would a different weighting pick a different model?* Using the 70 published success rates of LIBERO-Plus (CVPR 2026, Table 2), we compute the minimum weight transfer (half total-variation distance from the uniform vector) that removes the leader's unique first place, and the minimax regret of fixing a configuration in advance. `OpenVLA-OFT` leads at 71.40%, 1.16 pp ahead of the runner-up, yet the third-ranked `OpenVLA-OFT_m` needs only 10.56 pp moved from robot initial states to lighting to tie; the runner-up is componentwise dominated and can never strictly overtake. A binomial noise model shows the lead itself is only ~84% probable at 500 rollouts per category, with a ρ interval of [0.87, 24.53] pp. Everything is reproducible with the standard library alone.
+
+A typeset preprint (Chinese body, English abstract) is included at [`paper/arxiv-v1.pdf`](paper/arxiv-v1.pdf).
 
 ## License
 
