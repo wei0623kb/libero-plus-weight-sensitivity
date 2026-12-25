@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="455" viewBox="0 0 760 455" font-family="Helvetica Neue, Helvetica, Arial, PingFang SC, Microsoft YaHei, sans-serif">
+<rect width="760" height="455" fill="#ffffff"/>
+<text x="68.0" y="40.0" font-size="20" fill="#222222" text-anchor="start" font-weight="bold">ρ 的抽样分布：点估计 10.56 只是分布上的一个点</text>
+<text x="68.0" y="66.0" font-size="12.5" fill="#8a8a8a" text-anchor="start" font-weight="normal">给每个分项成功率加上二项抽样噪声（假设各类 rollout 数 n），重复抽样 4000 次；圆点为中位数，竖线为 95% 区间</text>
+<line x1="92" y1="377.0" x2="712" y2="377.0" stroke="#eeeeee"/>
+<text x="80.0" y="381.0" font-size="11.5" fill="#8a8a8a" text-anchor="end" font-weight="normal">0</text>
+<line x1="92" y1="330.2" x2="712" y2="330.2" stroke="#eeeeee"/>
+<text x="80.0" y="334.2" font-size="11.5" fill="#8a8a8a" text-anchor="end" font-weight="normal">5</text>
+<line x1="92" y1="283.3" x2="712" y2="283.3" stroke="#eeeeee"/>
+<text x="80.0" y="287.3" font-size="11.5" fill="#8a8a8a" text-anchor="end" font-weight="normal">10</text>
+<line x1="92" y1="236.5" x2="712" y2="236.5" stroke="#eeeeee"/>
+<text x="80.0" y="240.5" font-size="11.5" fill="#8a8a8a" text-anchor="end" font-weight="normal">15</text>
+<line x1="92" y1="189.7" x2="712" y2="189.7" stroke="#eeeeee"/>
+<text x="80.0" y="193.7" font-size="11.5" fill="#8a8a8a" text-anchor="end" font-weight="normal">20</text>
+<line x1="92" y1="142.8" x2="712" y2="142.8" stroke="#eeeeee"/>
+<text x="80.0" y="146.8" font-size="11.5" fill="#8a8a8a" text-anchor="end" font-weight="normal">25</text>
+<line x1="92" y1="96.0" x2="712" y2="96.0" stroke="#eeeeee"/>
+<text x="80.0" y="100.0" font-size="11.5" fill="#8a8a8a" text-anchor="end" font-weight="normal">30</text>
+<text x="32.0" y="82.0" font-size="11.5" fill="#8a8a8a" text-anchor="start" font-weight="normal">pp</text>
+<line x1="92" y1="278.1" x2="712" y2="278.1" stroke="#c0392b" stroke-dasharray="6 4" stroke-width="1.5"/>
+<text x="708.0" y="271.1" font-size="12" fill="#c0392b" text-anchor="end" font-weight="bold">点估计 10.56</text>
+<line x1="195.3" y1="372.6" x2="195.3" y2="116.1" stroke="#4a7ebb" stroke-width="3" stroke-linecap="round"/>
+<circle cx="195.3" cy="298.7" r="6" fill="#ffffff" stroke="#4a7ebb" stroke-width="2.5"/>
+<text x="235.3" y="120.1" font-size="11.5" fill="#3d3d3d" text-anchor="start" font-weight="normal">27.9</text>
+<text x="235.3" y="376.6" font-size="11.5" fill="#3d3d3d" text-anchor="start" font-weight="normal">0.5</text>
+<text x="155.3" y="302.7" font-size="12" fill="#4a7ebb" text-anchor="end" font-weight="bold">8.4</text>
+<text x="195.3" y="403.0" font-size="13.5" fill="#222222" text-anchor="middle" font-weight="bold">n = 200</text>
+<text x="195.3" y="423.0" font-size="12" fill="#8a8a8a" text-anchor="middle" font-weight="normal">首位概率 69%</text>
+<line x1="402.0" y1="368.8" x2="402.0" y2="147.2" stroke="#4a7ebb" stroke-width="3" stroke-linecap="round"/>
+<circle cx="402.0" cy="292.5" r="6" fill="#ffffff" stroke="#4a7ebb" stroke-width="2.5"/>
+<text x="442.0" y="151.2" font-size="11.5" fill="#3d3d3d" text-anchor="start" font-weight="normal">24.5</text>
+<text x="442.0" y="372.8" font-size="11.5" fill="#3d3d3d" text-anchor="start" font-weight="normal">0.9</text>
+<text x="362.0" y="296.5" font-size="12" fill="#4a7ebb" text-anchor="end" font-weight="bold">9.0</text>
+<text x="402.0" y="403.0" font-size="13.5" fill="#222222" text-anchor="middle" font-weight="bold">n = 500</text>
+<text x="402.0" y="423.0" font-size="12" fill="#8a8a8a" text-anchor="middle" font-weight="normal">首位概率 84%</text>
+<line x1="608.7" y1="363.7" x2="608.7" y2="179.9" stroke="#4a7ebb" stroke-width="3" stroke-linecap="round"/>
+<circle cx="608.7" cy="287.1" r="6" fill="#ffffff" stroke="#4a7ebb" stroke-width="2.5"/>
+<text x="648.7" y="183.9" font-size="11.5" fill="#3d3d3d" text-anchor="start" font-weight="normal">21.0</text>
+<text x="648.7" y="367.7" font-size="11.5" fill="#3d3d3d" text-anchor="start" font-weight="normal">1.4</text>
+<text x="568.7" y="291.1" font-size="12" fill="#4a7ebb" text-anchor="end" font-weight="bold">9.6</text>
+<text x="608.7" y="403.0" font-size="13.5" fill="#222222" text-anchor="middle" font-weight="bold">n = 1000</text>
+<text x="608.7" y="423.0" font-size="12" fill="#8a8a8a" text-anchor="middle" font-weight="normal">首位概率 94%</text>
+<line x1="92" y1="96" x2="92" y2="377" stroke="#999"/>
+<text x="68.0" y="441.0" font-size="12" fill="#8a8a8a" text-anchor="start" font-weight="normal">n ≤ 500 时，"第一名"本身就不是一个稳定事实：间距与 rho 的抽样波动同量级。</text>
+</svg>

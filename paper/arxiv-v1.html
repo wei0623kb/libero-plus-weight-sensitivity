@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>具身操作模型评测中的扰动权重与排名稳定性</title>
+<style>
+  @page { size: A4; margin: 17mm 16mm 16mm 16mm; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Songti SC", "SimSun", "Noto Serif CJK SC", Georgia, serif;
+         font-size: 10.2pt; line-height: 1.62; color: #1a1a1a; margin: 0; }
+  h1 { font-size: 17pt; line-height: 1.35; margin: 0 0 4mm 0; text-align: center; font-weight: 700; }
+  .sub { text-align: center; font-size: 11pt; color: #444; margin: -2mm 0 6mm 0; }
+  .author { text-align: center; font-size: 10pt; color: #888; margin-bottom: 7mm; }
+  h2 { font-size: 12pt; margin: 7mm 0 2mm 0; font-weight: 700; }
+  h3 { font-size: 10.6pt; margin: 5mm 0 1.5mm 0; font-weight: 700; color: #222; }
+  p { margin: 0 0 2.2mm 0; text-align: justify; text-indent: 2em; }
+  p.noind, .abs p, li p { text-indent: 0; }
+  .abs { border-top: 0.6pt solid #bbb; border-bottom: 0.6pt solid #bbb;
+         padding: 3mm 0 2mm 0; margin: 0 0 5mm 0; }
+  .abs p { font-size: 9.6pt; line-height: 1.55; margin-bottom: 1.6mm; }
+  .kw { font-size: 9.4pt; color: #333; }
+  figure { margin: 4mm 0 4mm 0; page-break-inside: avoid; }
+  .tbl { page-break-inside: avoid; }
+  figure img { width: 90%; height: auto; display: block; margin: 0 auto; }
+  figcaption { font-size: 9pt; color: #444; margin-top: 1.6mm; line-height: 1.5; }
+  table { border-collapse: collapse; width: 100%; font-size: 8.3pt; margin: 1.6mm 0 1.6mm 0;
+          page-break-inside: avoid; }
+  caption { caption-side: top; font-size: 9pt; text-align: left; margin-bottom: 1.4mm; color: #222; }
+  th, td { border: 0.5pt solid #bbb; padding: 0.75mm 1.2mm; text-align: center; }
+  th { background: #f2f4f7; font-weight: 700; }
+  td.l, th.l { text-align: left; }
+  .note { font-size: 8.2pt; color: #555; line-height: 1.45; margin: 1mm 0 3mm 0; text-indent: 0; }
+  .eq { text-align: center; margin: 3mm 0 3mm 0; font-size: 10pt; text-indent: 0; }
+  .eq .tag { float: right; }
+  ol.ref { font-size: 8.6pt; padding-left: 6mm; line-height: 1.5; }
+  ol.ref li { margin-bottom: 1mm; }
+  .foot { font-size: 8.6pt; color: #555; border-top: 0.5pt solid #ccc; padding-top: 2mm; margin-top: 6mm; }
+  sup { font-size: 7pt; }
+</style>
+</head>
+<body>
+
+<h1>具身操作模型评测中的扰动权重与排名稳定性</h1>
+<div class="sub">基于 LIBERO-Plus 的视觉语言动作模型选型分析</div>
+<div class="author">〔作者姓名、单位待填〕　·　预印本 v1　·　2026 年 12 月</div>
+
+<div class="abs">
+<p><b>摘要</b>　机器人操作基准通常用总成功率比较视觉语言动作模型，但不同工位对各类扰动的重视程度可能不同。本文利用 LIBERO-Plus 已发表的 10 个配置、7 类扰动的成功率，计算使等权首位失去唯一第一名所需的最小权重转移量，以最大后悔值衡量固定选型的机会损失，并在二项抽样噪声下检验这两个量的稳定性。OpenVLA-OFT 的等权成功率为 71.40%，领先第二名 1.16 个百分点。将 10.56 个百分点的权重从机器人初始状态转给光照，原列第三的混合微调配置即可与其并列；第二名在七类扰动上被逐项支配，任何非负权重下都无法严格反超。逐类剔除后首位配置均未改变，但剔除初始状态时门槛降至 0.53 个百分点。以 5 个百分点为步长、要求各类均参与评分时，首位独占比例由 74.65% 升至 87.49%；230 230 组设置中仅 435 组（0.19%）的首位间距落在 0.1 个百分点的舍入界内。若每类成功率由 500 次试验汇总，首位独占概率为 84.2%，并列门槛的 95% 区间为 [0.87, 24.53] 个百分点——点估计 10.56 只是分布上的一个位置。结果说明，最接近首位平均分的候选与最容易在权重变化后取代首位的候选可以不同；这两个量都应连同抽样误差一并报告。</p>
+<p class="kw"><b>关键词</b>　具身智能；视觉语言动作模型；机器人操作；鲁棒性评测；排名稳定性；抽样不确定性</p>
+<p style="margin-top:3mm"><b>Abstract</b>　Robot manipulation benchmarks usually compare vision-language-action models by a single aggregate success rate, yet different workcells may weight perturbation types differently. Using the published success rates of ten configurations across seven perturbation categories in LIBERO-Plus, we compute the minimum weight transfer that removes the unique lead of the equally weighted winner, the minimax regret of fixing a configuration in advance, and the sampling stability of both quantities under a binomial noise model. OpenVLA-OFT ranks first at 71.40%, 1.16 points ahead of the runner-up. Transferring 10.56 percentage points of weight from robot initial states to lighting produces a tie with the third-ranked configuration, while the runner-up is componentwise dominated and can never strictly overtake under any nonnegative weighting. Removing any one category preserves the winner, yet removing robot initial states reduces the distance to a tie to 0.53 points. On a five-point grid, requiring positive weights for all categories raises the share of outright wins from 74.65% to 87.49%; only 435 of 230,230 weightings (0.19%) place the lead within the 0.1-point rounding bound. Under a binomial model with 500 trials per category, the lead holds with probability 84.2% and the tie threshold has a 95% interval of [0.87, 24.53] points, so the point estimate of 10.56 is one location in a distribution. The candidate closest to the leader's average and the candidate most likely to displace it can differ, and both quantities should be reported with sampling error.</p>
+<p class="kw"><b>Keywords</b>　embodied intelligence; vision-language-action models; robotic manipulation; robustness evaluation; ranking stability; sampling uncertainty</p>
+</div>
+
+<h2>1　引言</h2>
+<p>考虑两个执行相同抓放任务的工位。一个工位的机械臂每次从固定姿态复位，但受到窗边日照变化的影响；另一个工位照明稳定，机械臂却常从上一项操作结束的位置直接启动。即使两处使用相同的相机和指令，工程人员也有理由给光照和起始姿态分配不同的评测权重。若只知道两个模型的总分相差一个百分点，很难判断哪一种变化会改变选型。</p>
+<p>视觉语言动作模型（vision-language-action model，VLA）把图像和语言指令映射到机器人动作。OpenVLA、针对动作生成与推理效率优化的微调方案以及基于流匹配的 π<sub>0</sub> 分别展示了这一研究路线的不同实现<sup>[1-3]</sup>。在这些模型的比较中，测试任务如何构成，会直接影响汇总成功率的解释。</p>
+
+<h3>1.1　从模型鲁棒性到排名稳定性</h3>
+<p>LIBERO 最初用于研究机器人终身学习中的知识迁移<sup>[4]</sup>。LIBERO-PRO 通过改变操作对象、初始状态、指令和环境，考察标准评测中可能存在的记忆效应<sup>[5]</sup>。LIBERO-Plus 则报告了不同配置在七类扰动下的表现，指出视角和机器人初始状态是重要的薄弱环节<sup>[6]</sup>。Higham 等进一步考察了成功轨迹的平滑性和效率等行为特征<sup>[7]</sup>。近期还有工作直接质疑「成功率能否作为模型属性」，主张用受控诊断替代单一汇总指标<sup>[10]</sup>。</p>
+<p>上述研究涉及三个不同层面的问题。扰动试验回答模型在条件变化后还能否完成任务，轨迹分析关注模型如何完成任务。本文固定已经观测到的分项成功率，研究评测者重新分配各项权重时，原先的选择能否保持。一个配置即使在某类扰动下表现很差，只要其他配置在该类下同样困难，它的相对排名仍可能稳定。</p>
+<p>「权重变化能否改变排序」在多准则决策（multi-criteria decision analysis，MCDA）中有长期的研究传统：权重稳定性区间、排名反转与不完全偏好下的最小最大后悔准则都已相当成熟<sup>[9]</sup>。本文不提出新的决策准则，而是把这一框架落到 VLA 评测的一个具体对象上，并回答一个以往评测报告很少回答的问题：<b>这些结论在抽样噪声下还剩多少</b>。</p>
+
+<h3>1.2　研究问题</h3>
+<p>本文考察四个可用公开汇总数据回答的问题。第一，按等权平均分排序，最接近首位的配置是否也是最容易取代它的配置？第二，使首位出现并列至少要重新分配多少权重，这一门槛由哪些类别决定？第三，若部署前必须固定一个配置且无法确定权重，选择平均分最高的配置最多会损失多少成功率？第四，在上述三条结论中，有多少能在分项成功率的抽样噪声下保持？</p>
+
+<h2>2　数据与方法</h2>
+<h3>2.1　观测单位与评分规则</h3>
+<p>数据取自 Fei 等发表于 CVPR 2026 的 LIBERO-Plus 正文表 2<sup>[6]</sup>。按原表顺序提取相机视角、机器人初始状态、语言指令、光照、背景纹理、传感器噪声和物体布局七列，共 70 个百分数。使用成功率行，未从下降量反推数值。Original 和 Total 仅作对照。原表的 w 表示仅使用第三人称视角的配置，m 表示在四个任务套件上混合微调的配置。各行代表候选方案，存在共享模型基础的情况。</p>
+<p>用 x<sub>ik</sub> 表示配置 i 在第 k 类的成功率，以百分数计。令 w<sub>k</sub> 非负且总和为 1，定义加权分数 S<sub>i</sub>(w) = Σ<sub>k</sub> w<sub>k</sub> x<sub>ik</sub>。等权向量 u 的每一项为 1/7。此规则赋予各类别相同的重要性，类别内部沿用原表的聚合方式。若要把评分解释为部署成功率，还需要类别互斥且类别内部的任务分布与部署一致。</p>
+<p>需要说明的是，等权并不是一个中立的默认值。原表 Total 列按各任务套件的样本量加权，给出 70.0，而七类等权给出 71.40；两种口径的排名恰好一致，但分数不同。因此本文把等权当作一个可替换的起点，并显式研究结论对该起点的敏感性（第 2.2 节、第 5.1 节）。</p>
+
+<h3>2.2　首位出现并列的最小距离</h3>
+<p>记等权首位为 b。对任一竞争者 j，令 g<sub>k</sub> = x<sub>bk</sub> − x<sub>jk</sub>。沿用有限分布上的总变差极值方法<sup>[8]</sup>，本文把排名稳定半径定义为</p>
+<p class="eq">ρ = min<sub>j≠b</sub>　min { ½ Σ<sub>k</sub> |w<sub>k</sub> − u<sub>k</sub>| ： Σ<sub>k</sub> w<sub>k</sub> g<sub>k</sub> ≤ 0，w<sub>k</sub> ≥ 0，Σ<sub>k</sub> w<sub>k</sub> = 1 }　<span class="tag">(1)</span></p>
+<p>内层无可行解时取正无穷。距离中的二分之一避免重复计算转出量与转入量。转移 δ 单位权重时，平均分差最多缩小 δ(max g − min g)；将权重从分差最大的类别转至最小的类别即可达到该上界。若供给类别已耗尽（每类至多转出 1/7），继续从次大分差类别转出。任意先使用较小分差供给项的方案，都能通过交换转出次序获得至少相同的缩减量，故该过程给出最小转移量，无需通用线性规划求解器。</p>
+
+<h3>2.3　固定选型的最大后悔值</h3>
+<p>参照不完全偏好下的最小最大后悔准则<sup>[9]</sup>，定义 R<sub>i</sub> = max<sub>w</sub> [max<sub>j</sub> S<sub>j</sub>(w) − S<sub>i</sub>(w)]。对固定竞争者，分差是各类别差值的凸组合，最大值可在单一类别上达到，因此</p>
+<p class="eq">R<sub>i</sub> = max<sub>k</sub> ( max<sub>j</sub> x<sub>jk</sub> − x<sub>ik</sub> )　<span class="tag">(2)</span></p>
+<p>它衡量事后知道权重再择优相对于事前固定配置的最大收益。</p>
+
+<h3>2.4　抽样噪声模型</h3>
+<p>式 (1)、(2) 都把表中数字当作精确值。实际上每一格是有限次试验的汇总：若类别 k 的成功率由 n<sub>k</sub> 次伯努利试验得到，其标准误约为 SE<sub>k</sub> = √(p<sub>k</sub>(100 − p<sub>k</sub>) / n<sub>k</sub>)，p<sub>k</sub> 以百分点计。原论文按类别报告的是 10 030 个任务实例上的聚合成功率，未给出逐类试验次数，故本文把 n 当作可调参数，取 200、500、1000 三档。</p>
+<p>对每一档 n，从 N(x<sub>ik</sub>, SE<sub>ik</sub>) 独立抽样得到一组扰动后的成功率表，重算等权排名与 ρ，重复 4 000 次，报告首位归属的频率分布与 ρ 的 2.5/97.5 分位。该模型有两处偏保守或乐观：一是假设各类别独立、各配置独立，而真实评测通常在同一批任务上跑所有配置（配对），分差方差会更小，故首位概率偏保守；二是假设误差服从正态，当成功率接近 0 或 100 时二项分布明显偏斜，极端配置的区间会被高估。两点均不影响本文对「量级」的判断，但不应把区间读成严格的置信区间。</p>
+
+<h2>3　结果</h2>
+<h3>3.1　平均分第二名无法严格反超</h3>
+<p>原表 Original 列（未扰动）由混合微调配置居首。改用七类扰动的等权平均后，OpenVLA-OFT 以 71.40% 居首，混合微调配置退至第三。等权排名与原表 Total 列的排名完全一致，但两种口径给出的分数不同（71.40 与 70.0）。后续分析统一从等权向量出发。</p>
+
+<div class="tbl"><table>
+  <caption><b>表 1</b>　十种配置的重算结果与相对首位的并列门槛</caption>
+  <thead><tr><th class="l">配置</th><th>等权均值</th><th>最低分</th><th>最大后悔值</th><th>并列门槛</th></tr></thead>
+  <tbody>
+    <tr><td class="l"><b>OpenVLA-OFT</b></td><td><b>71.40</b></td><td>31.9</td><td><b>14.3</b></td><td>—</td></tr>
+    <tr><td class="l">RIPT-VLA</td><td>70.24</td><td>31.2</td><td>15.0</td><td>85.71</td></tr>
+    <tr><td class="l">OpenVLA-OFT m</td><td>69.90</td><td>21.7</td><td>24.5</td><td><b>10.56</b></td></tr>
+    <tr><td class="l">π<sub>0</sub>-fast</td><td>62.47</td><td>21.6</td><td>24.6</td><td>32.41</td></tr>
+    <tr><td class="l">OpenVLA-OFT w</td><td>58.54</td><td>10.4</td><td>54.7</td><td>32.01</td></tr>
+    <tr><td class="l">π<sub>0</sub></td><td>56.13</td><td>6.0</td><td>51.3</td><td>50.52</td></tr>
+    <tr><td class="l">UniVLA</td><td>45.81</td><td>1.8</td><td>63.3</td><td>39.00</td></tr>
+    <tr><td class="l">Nora</td><td>40.50</td><td>2.2</td><td>66.2</td><td>57.88</td></tr>
+    <tr><td class="l">WorldVLA</td><td>25.61</td><td>0.1</td><td>76.5</td><td>不可达</td></tr>
+    <tr><td class="l">OpenVLA</td><td>16.27</td><td>0.8</td><td>84.6</td><td>不可达</td></tr>
+  </tbody>
+</table>
+<p class="note">注　均值和最低分单位为 %，后两列单位为百分点。并列门槛指该行追平 OpenVLA-OFT 所需转移的最少权重，不要求两者此时仍居首位。数据据文献 [6] 表 2 重算。</p></div>
+
+<figure>
+  <img src="../figures/rho.svg" alt="各竞争者追平首位所需的最小权重转移量">
+  <figcaption><b>图 1</b>　使等权首位 OpenVLA-OFT 失去唯一第一名所需的最小权重转移量 ρ。红色为最近竞争者（原等权第三名）；斜纹表示该配置在七类扰动上被逐项支配，任何非负权重下都无法追平。数据据文献 [6] 表 2 重算。</figcaption>
+</figure>
+
+<p>OpenVLA-OFT 相对 RIPT-VLA 的七项分差依次为 1.2、0.7、1.9、0.3、1.7、2.3 和 0.0 个百分点。七项全部非负且最小项为零，说明后者在每一类上都不优于前者——这是逐项支配关系，而不是某个权重的巧合。于是只有把全部权重放在物体布局上，二者才能以 74.2% 打平；若物体布局以外的任一类别具有正权重，前者就会严格领先。反过来，这一支配关系也说明：一个「第二名」可能在任何权重下都无法取代首位，真正的替代者藏在第三名。</p>
+
+<h3>3.2　初始状态与光照决定最近的并列点</h3>
+<p>相对混合微调配置，首位的分差向量为 (0.8, 10.2, −1.5, −4.0, 2.3, −2.8, 5.5)，均值为 1.50。把权重从初始状态转给光照后，分差变为 1.50 − 14.2δ。令其为零得 δ = 0.105634，小于可转出的 1/7。此时两项权重分别约为 3.72% 和 24.85%，其余五项各占 1/7。表 1 中其他竞争者的门槛均更高。</p>
+<p>若限制转出路径为「只抬高光照、其余六项按相同比例缩减」，令新权重为 (1 − λ)u + λe，其中 e 把全部权重赋给光照，则分差为 1.50(1 − λ) − 4λ，并列时 λ = 3/11，光照权重为 37.66%。与定向转移得到的 24.85% 相比，等比例缩减保留了较多初始状态权重，混合微调配置因而需要更高的光照权重才能追平。这一对比说明门槛不仅取决于分差向量，也取决于允许的调整方式；报告门槛时应同时说明路径。</p>
+
+<h2>4　离散权重下的排名分布</h2>
+<h3>4.1　网格构造与计数规则</h3>
+<p>稳定半径给出最短的并列路径，但无法说明有多少种设置会改变首位。为模拟评测人员以固定步长配置权重的过程，将总权重分成 N 份，第 k 类获得整数份数 a<sub>k</sub>，权重为 a<sub>k</sub>/N。对 N 取 10、20 和 30，分别设置每类最少份数 m 为 0 或 1。前者允许省略某些测试类别，后者要求七项均参与评分。</p>
+<p>令七项份数之和为 N，逐项减去 m 后得到总和为 N − 7m 的非负整数向量。用隔板法枚举全部向量，并按组合数 C(N − 7m + 6, 6) 核验计数。将成功率数值扩大十倍取整，与份数向量做内积；所有候选的分母相同，故可直接比较整数得分。若最高分由多个配置取得，仅计入并列一次。</p>
+
+<div class="tbl"><table>
+  <caption><b>表 2</b>　不同权重约束下 OpenVLA-OFT 独占首位的组合数</caption>
+  <thead><tr><th>N</th><th>m</th><th>总组合数</th><th>独占首位</th><th>占比 / %</th><th>并列</th><th>领先间距中位 / pp</th><th>间距 ≤ 0.1 pp 的组合</th></tr></thead>
+  <tbody>
+    <tr><td>10</td><td>0</td><td>8 008</td><td>5 548</td><td>69.28</td><td>16</td><td>9.2</td><td>23</td></tr>
+    <tr><td>10</td><td>1</td><td>84</td><td>82</td><td>97.62</td><td>0</td><td>10.3</td><td>0</td></tr>
+    <tr><td>20</td><td>0</td><td>230 230</td><td>171 870</td><td>74.65</td><td>231</td><td>18.4</td><td>435</td></tr>
+    <tr><td>20</td><td>1</td><td>27 132</td><td>23 739</td><td>87.49</td><td>22</td><td>19.1</td><td>47</td></tr>
+    <tr><td>30</td><td>0</td><td>1 947 792</td><td>1 490 859</td><td>76.54</td><td>1 266</td><td>27.6</td><td>2 445</td></tr>
+    <tr><td>30</td><td>1</td><td>475 020</td><td>403 709</td><td>84.99</td><td>310</td><td>28.2</td><td>625</td></tr>
+  </tbody>
+</table>
+<p class="note">注　「领先间距」指独占首位的组合中，首位相对次席的加权分差，以百分点计。最后一列为间距不超过原表 0.1 个百分点舍入界的组合数，即仅凭表中精度无法保证领先的情形。不同网格有重复点，各行分别计算。</p></div>
+
+<h3>4.2　类别覆盖要求与数值精度的作用</h3>
+<p>以 5 个百分点为步长，允许省略类别时，OpenVLA-OFT 在 230 230 种设置中有 171 870 种独占首位；混合微调配置以 51 269 种居次，占其余配置独占首位情形的 87.8%。规定每类至少占 5% 后，OpenVLA-OFT 独占首位的比例由 74.65% 升至 87.49%。这一差异来自可选权重集合的变化，各个模型的分项表现始终固定。</p>
+<p>表中数字的舍入精度几乎不影响首位归属。若单项成功率的舍入误差不超过 0.05 个百分点，则任意两配置的加权分差误差不超过 0.1 个百分点；而独占首位情形下领先间距的中位数在 9 到 28 个百分点之间，N = 20、m = 0 的 230 230 组设置中仅 435 组（0.19%）的间距不超过 0.1 个百分点，N = 30 时为 2 445 组（0.13%）。因此把 ρ 与表 1 的分差当作精确的算术量是安全的。真正的风险来自另一处：这些成功率本身是有限次试验的抽样结果。第 5.3 节专门处理这一点。</p>
+<p>各行占比只描述指定网格。固定 m = 1 并增大 N 时，每类最低权重也会降低，故不能把跨行变化完全归因于步长。网格占比不能用作机器人在真实环境中的成功概率。</p>
+
+<h2>5　敏感性分析与讨论</h2>
+<h3>5.1　改变权重的路径与类别集合</h3>
+<p>式 (1) 允许把权重从任意类别转给任意类别。若评测流程只允许沿某一条路径调整（例如逐类增加某一扰动的采样比例），门槛会提高：第 3.2 节给出的 24.85% 与 37.66% 就是同一对配置在两条不同路径上的取值。</p>
+
+<div class="tbl"><table>
+  <caption><b>表 3</b>　逐次剔除一个类别并对剩余六项重新等权后的稳定半径</caption>
+  <thead><tr><th class="l">剔除项</th><th>视角</th><th>初始状态</th><th>指令</th><th>光照</th><th>背景</th><th>噪声</th><th>布局</th></tr></thead>
+  <tbody><tr><td class="l">半径 / 百分点</td><td>11.38</td><td><b>0.53</b></td><td>14.08</td><td>19.68</td><td>9.62</td><td>15.61</td><td>5.87</td></tr></tbody>
+</table>
+<p class="note">注　每次剔除后对剩余六类重新等权，重新计算首位、最近竞争者与稳定半径。七次剔除均保留同一首位与同一最近竞争者。</p></div>
+
+<p>剔除初始状态后，两者总分差从 10.5 缩至 0.3，六项平均只差 0.05 个百分点。此时从布局转向光照的单位缩差为 9.5，故门槛为 0.05/9.5。相反，剔除光照后，最有利于混合微调配置的类别变为噪声，门槛升至 19.68 个百分点。可见门槛的排序高度依赖于类别集合：某个类别是否被纳入评测，可能比它被赋予多大权重更重要。</p>
+
+<h3>5.2　候选集合的影响</h3>
+<p>同时移除 w 和 m 两个变体，最近竞争者变为 π<sub>0</sub>-fast，半径增至 32.41 个百分点，此时主要的权重转入项为相机视角。可见，允许工程人员在同一模型的不同微调配置之间选择，会改变评测中最值得进一步核实的条件——共享同一骨干的变体之间差异集中在特定类别上，把它们并列会掩盖真正需要改进的维度。</p>
+
+<h3>5.3　抽样噪声下「第一名」有多确定</h3>
+
+<div class="tbl"><table>
+  <caption><b>表 4</b>　二项抽样噪声下的首位概率与并列门槛分布（4 000 次重抽样）</caption>
+  <thead><tr><th>n（次/类）</th><th>单类标准误 / pp</th><th>OpenVLA-OFT 独占首位</th><th>最近竞争者仍为 m 变体</th><th>ρ 中位数 / pp</th><th>ρ 的 95% 区间 / pp</th></tr></thead>
+  <tbody>
+    <tr><td>200</td><td>±3.51</td><td>68.5%</td><td>63.2%</td><td>8.36</td><td>[0.47, 27.86]</td></tr>
+    <tr><td>500</td><td>±2.22</td><td>84.2%</td><td>75.4%</td><td>9.02</td><td>[0.87, 24.53]</td></tr>
+    <tr><td>1000</td><td>±1.57</td><td>94.2%</td><td>85.8%</td><td>9.60</td><td>[1.42, 21.05]</td></tr>
+  </tbody>
+</table>
+<p class="note">注　n 为每类扰动的试验次数，原论文未按类公布该值，故取三档作为敏感性参数。最近竞争者一列只在首位属于 OpenVLA-OFT 的重抽样中统计。区间为等尾 2.5/97.5 分位，反映抽样波动，不是置信区间。</p></div>
+
+<figure>
+  <img src="../figures/uncertainty.svg" alt="rho 的抽样分布">
+  <figcaption><b>图 2</b>　并列门槛 ρ 的抽样分布。给每类成功率加上二项抽样噪声后重复抽样 4 000 次；圆点为中位数，竖线为 95% 区间，红色虚线为点估计 10.56 个百分点。下方标注各档 n 下首位独占的抽样概率。</figcaption>
+</figure>
+
+<p>三档结果给出一个一致的结构：首位的确定性随 n 上升而提高，但即便在 n = 1000 时也只有 94.2%；n = 200 时，RIPT-VLA 与混合微调配置分别有 19.3% 和 12.1% 的重抽样中夺走首位。原因很直接：单类标准误在 n = 500 时已达 ±2.22 个百分点，远大于 1.16 个百分点的首位分差；虽然七类平均把均值的标准误压到约 0.83 个百分点，分差仍只有约 1.4 个标准误。</p>
+<p>更值得注意的是 ρ。点估计 10.56 落在区间中部，但区间跨了一个数量级：n = 500 时为 [0.87, 24.53]。区间下沿意味着在部分抽样的世界里，并列几乎不需要成本（最近竞争者的分项表现与首位几乎重合）；上沿意味着门槛可能高出一个数量级。因此「10.56 个百分点」这句陈述的精度感是虚假的，更诚实的写法是「十个左右的百分点，量级上一到二十几都可能」。</p>
+<p>两项限定。第一，如 2.4 节所述，独立抽样假设使首位概率偏保守；若所有配置在同一批任务上评测，正相关会缩小分差方差，首位概率将高于表中数值。第二，区间宽度主要由 n 决定，而 n 是原论文未公布的量；这正是评测报告应当补充的信息——<b>报告分项成功率时同时报告每类的试验次数，成本几乎为零，却决定了读者能从中得出多强的结论</b>。</p>
+
+<h3>5.4　固定方案的代价</h3>
+<p>OpenVLA-OFT 的最大后悔值为 14.3 个百分点，在初始状态一项达到。该项 UniVLA 得分为 46.2%，而 OpenVLA-OFT 为 31.9%。因此即使平均分和最小最大后悔准则选中同一配置，也有理由在频繁改变起始姿态的工位上单独测试 UniVLA。注意后悔值是逐列取最大，天然忽略权重的不确定性；它与式 (1) 回答的是两个不同的问题：前者问「最坏能差多少」，后者问「多容易被取代」。</p>
+
+<h2>6　局限与结论</h2>
+<p>本文使用类别层面的公开均值，不能恢复逐任务的配对结果，也无法估计训练随机性和重复试验引起的排名波动。七个类别没有构成七次独立重复试验，因而不据此进行显著性检验；第 5.3 节给出的是抽样噪声下的敏感性区间，不是假设检验的结论。若光照变化与相机偏移同时出现，单因素得分的加权和也无法识别二者的交互作用——原论文已报告共同扰动下的负交互，这构成加权和框架的实质限制。</p>
+<p>后续验证可优先比较标准配置与混合微调配置。在同一批任务和随机种子下，交叉改变起始姿态与照明，记录配对成败、碰撞和完成时间。再按任务分组重采样，逐次重算首位和稳定半径，检验表 3 的小分差是否跨任务保持。真实工位的选型还需另行验证硬件条件、推理时延及失败代价。</p>
+<p>在所考察的十种配置中，等权第一名与第二名的平均分差为 1.16 个百分点，但最先改变首位归属的是第三名。对基准结果的使用者，建议在总分旁同时报告三项信息：最近竞争者、达到并列所需的权重转移量及其方向；并附上分项成功率的试验次数或标准误，使上述量能够带上误差条。这三项信息能帮助读者判断，当前排名对自身关心的场景变化是否敏感，以及这种敏感度本身有多可信。</p>
+<p>最后需要说明本文的边界：这些结论刻画的是「给定这张表」时的排序稳健性，而不是模型能力的排序。表中十个配置来自 2025 年的评测结果，同一基准的头部成绩此后已有明显提升；本文关心的方法问题不随榜单刷新而失效，但任何具体排名都应被视为随时效而变。</p>
+
+<p class="foot"><b>数据与代码可用性</b>　补充材料 libero_plus.csv 收录文献 [6] 表 2 的成功率；analysis.py 负责均值、后悔值与稳定半径，grid.py 负责离散权重枚举，uncertainty.py 负责抽样噪声下的重抽样，make_figures.py 生成图 1 与图 2。全部脚本仅依赖 Python 标准库。本文未重新训练模型或执行机器人试验。代码与数据见 GitHub 仓库 libero-plus-weight-sensitivity。</p>
+
+<h2>参考文献</h2>
+<ol class="ref">
+<li>KIM M J, PERTSCH K, KARAMCHETI S, et al. OpenVLA: An Open-Source Vision-Language-Action Model[EB/OL]. arXiv:2406.09246, 2024.</li>
+<li>KIM M J, FINN C, LIANG P. Fine-Tuning Vision-Language-Action Models: Optimizing Speed and Success[EB/OL]. arXiv:2502.19645, 2025.</li>
+<li>BLACK K, BROWN N, DRIESS D, et al. π<sub>0</sub>: A Vision-Language-Action Flow Model for General Robot Control[EB/OL]. arXiv:2410.24164, 2024.</li>
+<li>LIU B, ZHU Y, GAO C, et al. LIBERO: Benchmarking Knowledge Transfer for Lifelong Robot Learning[C]//Advances in Neural Information Processing Systems. 2023, 36: 44776–44791.</li>
+<li>ZHOU X, XU Y, TIE G, et al. LIBERO-PRO: Towards Robust and Fair Evaluation of Vision-Language-Action Models Beyond Memorization[EB/OL]. arXiv:2510.03827, 2025.</li>
+<li>FEI S, WANG S, SHI J, et al. LIBERO-Plus: A Progressive Robustness Benchmark for Visual-Language-Action Models[C]//Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition. 2026.</li>
+<li>HIGHAM S, IZZO M A, MATTEUCCI M, et al. Is Success All You Need? Investigating the Impact of Input Perturbations on VLA Behaviour in Tabletop Manipulation Tasks[EB/OL]. arXiv:2610.01351, 2026.</li>
+<li>CHARALAMBOUS C D, TZORTZIS I, LOYKA S, et al. Extremum Problems with Total Variation Distance and their Applications[EB/OL]. arXiv:1301.4763, 2013.</li>
+<li>WANG T, BOUTILIER C. Incremental Utility Elicitation with the Minimax Regret Decision Criterion[C]//IJCAI. 2003: 309–316.</li>
+<li>Success Rates Are Not Model Properties: Controlled Diagnostics for VLA Evaluation[EB/OL]. arXiv:2611.38676, 2026.</li>
+</ol>
+
+</body>
+</html>

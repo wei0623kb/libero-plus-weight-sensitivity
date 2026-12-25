@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="592" viewBox="0 0 900 592" font-family="Helvetica Neue, Helvetica, Arial, PingFang SC, Microsoft YaHei, sans-serif">
+<rect width="900" height="592" fill="#ffffff"/>
+<defs><pattern id="hatch" width="9" height="9" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><line x1="0" y1="0" x2="0" y2="9" stroke="#e8e8e8" stroke-width="3"/></pattern></defs>
+<text x="155.0" y="36.0" font-size="21" fill="#222222" text-anchor="start" font-weight="bold">使 OpenVLA-OFT 失去唯一首位所需的最小权重转移量 ρ</text>
+<text x="155.0" y="62.0" font-size="13.5" fill="#8a8a8a" text-anchor="start" font-weight="normal">等权基线（7 类各 1/7）下，最近竞争者只需 10.56 个百分点就能追平；第二名反而要 85.71</text>
+<text x="155.0" y="82.0" font-size="13.5" fill="#8a8a8a" text-anchor="start" font-weight="normal">数据：LIBERO-Plus（CVPR 2026）Table 2，10 个配置 × 7 类扰动成功率</text>
+<line x1="175.0" y1="108" x2="175.0" y2="530" stroke="#eeeeee"/>
+<text x="175.0" y="550.0" font-size="11.5" fill="#8a8a8a" text-anchor="middle" font-weight="normal">0</text>
+<line x1="286.7" y1="108" x2="286.7" y2="530" stroke="#eeeeee"/>
+<text x="286.7" y="550.0" font-size="11.5" fill="#8a8a8a" text-anchor="middle" font-weight="normal">15</text>
+<line x1="398.3" y1="108" x2="398.3" y2="530" stroke="#eeeeee"/>
+<text x="398.3" y="550.0" font-size="11.5" fill="#8a8a8a" text-anchor="middle" font-weight="normal">30</text>
+<line x1="510.0" y1="108" x2="510.0" y2="530" stroke="#eeeeee"/>
+<text x="510.0" y="550.0" font-size="11.5" fill="#8a8a8a" text-anchor="middle" font-weight="normal">45</text>
+<line x1="621.7" y1="108" x2="621.7" y2="530" stroke="#eeeeee"/>
+<text x="621.7" y="550.0" font-size="11.5" fill="#8a8a8a" text-anchor="middle" font-weight="normal">60</text>
+<line x1="733.3" y1="108" x2="733.3" y2="530" stroke="#eeeeee"/>
+<text x="733.3" y="550.0" font-size="11.5" fill="#8a8a8a" text-anchor="middle" font-weight="normal">75</text>
+<line x1="845.0" y1="108" x2="845.0" y2="530" stroke="#eeeeee"/>
+<text x="845.0" y="550.0" font-size="11.5" fill="#8a8a8a" text-anchor="middle" font-weight="normal">90</text>
+<line x1="175" y1="108" x2="175" y2="530" stroke="#999" stroke-width="1"/>
+<text x="161.0" y="136.4" font-size="13.5" fill="#8a8a8a" text-anchor="end" font-weight="normal">WorldVLA</text>
+<rect x="175" y="115.5" width="666.6" height="29.1" fill="url(#hatch)"/>
+<rect x="181" y="117.5" width="332" height="25.1" fill="#ffffff" opacity="0.86"/>
+<text x="187.0" y="136.4" font-size="12.5" fill="#6b6b6b" text-anchor="start" font-weight="normal">任意非负权重下都无法追平（分项全面被支配）</text>
+<text x="161.0" y="183.3" font-size="13.5" fill="#8a8a8a" text-anchor="end" font-weight="normal">OpenVLA</text>
+<rect x="175" y="162.4" width="666.6" height="29.1" fill="url(#hatch)"/>
+<rect x="181" y="164.4" width="332" height="25.1" fill="#ffffff" opacity="0.86"/>
+<text x="187.0" y="183.3" font-size="12.5" fill="#6b6b6b" text-anchor="start" font-weight="normal">任意非负权重下都无法追平（分项全面被支配）</text>
+<text x="161.0" y="230.2" font-size="13.5" fill="#222222" text-anchor="end" font-weight="normal">RIPT-VLA</text>
+<rect x="175" y="209.3" width="638.1" height="29.1" fill="#4a7ebb" rx="2"/>
+<text x="821.1" y="230.2" font-size="12.5" fill="#3d3d3d" text-anchor="start" font-weight="normal">85.71</text>
+<text x="161.0" y="277.1" font-size="13.5" fill="#222222" text-anchor="end" font-weight="normal">NORA</text>
+<rect x="175" y="256.2" width="430.9" height="29.1" fill="#4a7ebb" rx="2"/>
+<text x="613.9" y="277.1" font-size="12.5" fill="#3d3d3d" text-anchor="start" font-weight="normal">57.88</text>
+<text x="161.0" y="324.0" font-size="13.5" fill="#222222" text-anchor="end" font-weight="normal">pi0</text>
+<rect x="175" y="303.1" width="376.1" height="29.1" fill="#4a7ebb" rx="2"/>
+<text x="559.1" y="324.0" font-size="12.5" fill="#3d3d3d" text-anchor="start" font-weight="normal">50.52</text>
+<text x="161.0" y="370.9" font-size="13.5" fill="#222222" text-anchor="end" font-weight="normal">UniVLA</text>
+<rect x="175" y="349.9" width="290.3" height="29.1" fill="#4a7ebb" rx="2"/>
+<text x="473.3" y="370.9" font-size="12.5" fill="#3d3d3d" text-anchor="start" font-weight="normal">39.00</text>
+<text x="161.0" y="417.8" font-size="13.5" fill="#222222" text-anchor="end" font-weight="normal">pi0-fast</text>
+<rect x="175" y="396.8" width="241.3" height="29.1" fill="#4a7ebb" rx="2"/>
+<text x="424.3" y="417.8" font-size="12.5" fill="#3d3d3d" text-anchor="start" font-weight="normal">32.41</text>
+<text x="161.0" y="464.7" font-size="13.5" fill="#222222" text-anchor="end" font-weight="normal">OpenVLA-OFT_w</text>
+<rect x="175" y="443.7" width="238.3" height="29.1" fill="#4a7ebb" rx="2"/>
+<text x="421.3" y="464.7" font-size="12.5" fill="#3d3d3d" text-anchor="start" font-weight="normal">32.01</text>
+<text x="161.0" y="511.5" font-size="13.5" fill="#222222" text-anchor="end" font-weight="bold">OpenVLA-OFT_m</text>
+<rect x="175" y="490.6" width="78.6" height="29.1" fill="#c0392b" rx="2"/>
+<text x="261.6" y="511.5" font-size="12.5" fill="#c0392b" text-anchor="start" font-weight="bold">10.56</text>
+<text x="155.0" y="578.0" font-size="12" fill="#8a8a8a" text-anchor="start" font-weight="normal">横轴 ρ 为百分点（需净转移的权重）。红色为最近竞争者。ρ 只要求总分相等，不要求二者此时仍居首位。</text>
+</svg>

@@ -1,0 +1,21 @@
+
+== n=200 次/类，抽样 4000 次 ==
+OpenVLA-OFT 独占首位概率 :  68.5%
+  前三：OpenVLA-OFT 68.5%，RIPT-VLA 19.3%，OpenVLA-OFT_m 12.1%
+rho 中位数      : 8.36 pp   [0.47, 27.86] (95%)
+最近竞争者=OpenVLA-OFT_m 的占比: 63.2%
+单类标准误约 ±3.51 pp（n=200）
+
+== n=500 次/类，抽样 4000 次 ==
+OpenVLA-OFT 独占首位概率 :  84.2%
+  前三：OpenVLA-OFT 84.2%，RIPT-VLA 10.9%，OpenVLA-OFT_m 4.8%
+rho 中位数      : 9.02 pp   [0.87, 24.53] (95%)
+最近竞争者=OpenVLA-OFT_m 的占比: 75.4%
+单类标准误约 ±2.22 pp（n=500）
+
+== n=1000 次/类，抽样 4000 次 ==
+OpenVLA-OFT 独占首位概率 :  94.2%
+  前三：OpenVLA-OFT 94.2%，RIPT-VLA 4.7%，OpenVLA-OFT_m 1.1%
+rho 中位数      : 9.60 pp   [1.42, 21.05] (95%)
+最近竞争者=OpenVLA-OFT_m 的占比: 85.8%
+单类标准误约 ±1.57 pp（n=1000）

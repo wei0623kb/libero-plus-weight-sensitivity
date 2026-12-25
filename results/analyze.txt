@@ -1,0 +1,27 @@
+== 表 1：等权均值 / 最低分 / 最大后悔值 / 并列门槛 ==
+model             mean    min  regret   rho(pp)
+OpenVLA          16.27    0.8    84.6       不可达
+OpenVLA-OFT      71.40   31.9    14.3         —
+OpenVLA-OFT_w    58.54   10.4    54.7     32.01
+OpenVLA-OFT_m    69.90   21.7    24.5     10.56
+pi0              56.13    6.0    51.3     50.52
+pi0-fast         62.47   21.6    24.6     32.41
+RIPT-VLA         70.24   31.2    15.0     85.71
+UniVLA           45.81    1.8    63.3     39.00
+NORA             40.50    2.2    66.2     57.88
+WorldVLA         25.61    0.1    76.5       不可达
+
+== 最近的并列点（OpenVLA-OFT vs OpenVLA-OFT_m）==
+分差向量      : [0.8, 10.2, -1.5, -4.0, 2.3, -2.8, 5.5]
+净转移量      : 10.56 pp  (从 robot 转给 light)
+并列时权重    : robot=3.72%  light=24.85%  其余各 14.29%
+等比例缩减路径: lambda=0.2727 (=3/11), light 权重=37.66%
+
+== 表 3：逐次剔除一个类别后重新等权 ==
+剔除 cam    leader=OpenVLA-OFT     mean= 73.90 最近竞争者=OpenVLA-OFT_m   rho=11.38 pp
+剔除 robot  leader=OpenVLA-OFT     mean= 77.98 最近竞争者=OpenVLA-OFT_m   rho=0.53 pp
+剔除 lang   leader=OpenVLA-OFT     mean= 70.05 最近竞争者=OpenVLA-OFT_m   rho=14.08 pp
+剔除 light  leader=OpenVLA-OFT     mean= 68.52 最近竞争者=OpenVLA-OFT_m   rho=19.68 pp
+剔除 bg     leader=OpenVLA-OFT     mean= 67.75 最近竞争者=OpenVLA-OFT_m   rho=9.62 pp
+剔除 noise  leader=OpenVLA-OFT     mean= 70.67 最近竞争者=OpenVLA-OFT_m   rho=15.61 pp
+剔除 layout leader=OpenVLA-OFT     mean= 70.93 最近竞争者=OpenVLA-OFT_m   rho=5.87 pp
