@@ -32,9 +32,9 @@
   .note { font-size: 8.2pt; color: #555; line-height: 1.45; margin: 1mm 0 3mm 0; text-indent: 0; }
   .eq { text-align: center; margin: 3mm 0 3mm 0; font-size: 10pt; text-indent: 0; }
   .eq .tag { float: right; }
-  ol.ref { font-size: 8.6pt; padding-left: 6mm; line-height: 1.5; }
-  ol.ref li { margin-bottom: 1mm; }
-  .foot { font-size: 8.6pt; color: #555; border-top: 0.5pt solid #ccc; padding-top: 2mm; margin-top: 6mm; }
+  ol.ref { font-size: 8.3pt; padding-left: 6mm; line-height: 1.42; }
+  ol.ref li { margin-bottom: 0.25mm; }
+  .foot { font-size: 8.5pt; color: #555; border-top: 0.5pt solid #ccc; padding-top: 1.5mm; margin-top: 4mm; }
   sup { font-size: 7pt; }
 </style>
 </head>
@@ -189,7 +189,7 @@
 
 <p class="foot"><b>数据与代码可用性</b>　仓库 <code>libero-plus-weight-sensitivity</code> 收录文献 [6] 表 2 的成功率表（<code>data/libero_plus_table2.csv</code>）；<code>src/analyze.py</code> 负责均值、后悔值与稳定半径，<code>src/grid.py</code> 负责离散权重枚举，<code>src/uncertainty.py</code> 负责抽样噪声下的重抽样，<code>src/make_figures.py</code> 生成图 1 与图 2，<code>results/</code> 保存各脚本的原始输出。全部脚本仅依赖 Python 标准库。本文未重新训练模型或执行机器人试验。代码、数据与本预印本见 https://github.com/wei0623kb/libero-plus-weight-sensitivity 。</p>
 
-<h2>参考文献</h2>
+<h2 class="refh" style="margin-top:5mm">参考文献</h2>
 <ol class="ref">
 <li>KIM M J, PERTSCH K, KARAMCHETI S, et al. OpenVLA: An Open-Source Vision-Language-Action Model[EB/OL]. arXiv:2406.09246, 2024.</li>
 <li>KIM M J, FINN C, LIANG P. Fine-Tuning Vision-Language-Action Models: Optimizing Speed and Success[EB/OL]. arXiv:2502.19645, 2025.</li>
