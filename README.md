@@ -1,5 +1,7 @@
 # 权重一变，谁是第一？
 
+[![tests](https://github.com/wei0623kb/libero-plus-weight-sensitivity/actions/workflows/tests.yml/badge.svg)](https://github.com/wei0623kb/libero-plus-weight-sensitivity/actions/workflows/tests.yml)
+
 **LIBERO-Plus 榜单的排名稳定性分析（10 个配置 × 7 类扰动）**
 
 纯标准库实现，三个脚本，一键复算。不重新训练模型，不跑机器人，只对已发表的汇总成功率做重算。
