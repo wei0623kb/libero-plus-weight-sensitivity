@@ -1,0 +1,31 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  unittest:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.9', '3.11', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: 脚本可独立运行（无第三方依赖）
+        run: |
+          python src/analyze.py > /dev/null
+          python src/grid.py 10 0 > /dev/null
+          python src/uncertainty.py 500 200 > /dev/null
+      - name: 单元测试
+        run: python -m unittest discover -s tests -v
+      - name: 结果文件与代码一致
+        run: |
+          python src/analyze.py > /tmp/analyze.txt
+          diff <(sed -e 's/[[:space:]]*$//' results/analyze.txt) <(sed -e 's/[[:space:]]*$//' /tmp/analyze.txt)
